@@ -1,0 +1,321 @@
+/* src/styles/Addplan.css */
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap');
+
+
+/* ── Page shell ───────────────────────────────────── */
+.addplan-page {
+  display: flex; flex-direction: column; min-height: 100%;
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg-page); color: var(--text-primary);
+}
+
+/* ── Topbar ───────────────────────────────────────── */
+.topbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--bg-white); flex-shrink: 0;
+}
+.topbar-title {
+  font-size: 14px; font-weight: 600; color: var(--text-primary);
+  margin-right: 8px; flex-shrink: 0;
+}
+.topbar-tabs  { display: flex; flex-wrap: wrap; gap: 2px; }
+.tab-btn {
+  padding: 6px 12px; font-size: 13px; cursor: pointer;
+  background: none; border: none; border-bottom: 2px solid transparent;
+  color: var(--text-muted); font-family: inherit; transition: all 0.15s; white-space: nowrap;
+}
+.tab-btn.active { color: var(--g600); border-color: var(--g600); font-weight: 500; }
+.topbar-actions { display: flex; gap: 8px; margin-left: auto; flex-shrink: 0; }
+
+/* ── Buttons ──────────────────────────────────────── */
+.btn-outline {
+  padding: 6px 14px; font-size: 12px; border-radius: 7px;
+  border: 1px solid #cdddd5; background: var(--bg-white); color: #3a5245;
+  cursor: pointer; font-weight: 500; font-family: inherit; transition: background 0.15s;
+  white-space: nowrap;
+}
+.btn-outline:hover { background: var(--g50); }
+.btn-primary {
+  padding: 6px 14px; font-size: 12px; border-radius: 7px;
+  border: none; background: var(--g600); color: #fff;
+  cursor: pointer; font-weight: 500; font-family: inherit; transition: background 0.15s;
+  white-space: nowrap;
+}
+.btn-primary:hover { background: var(--g800); }
+
+/* ── Patient Bar ──────────────────────────────────── */
+.patient-bar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px;
+  padding: 10px 16px; border-bottom: 1px solid var(--border);
+  background: var(--g50); flex-shrink: 0;
+}
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%; background: var(--g600);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; color: #fff; flex-shrink: 0;
+}
+.patient-info h2 { font-size: 13px; font-weight: 600; }
+.badge {
+  font-size: 10px; background: var(--g100); color: var(--g800);
+  padding: 2px 8px; border-radius: 20px; font-weight: 600;
+}
+.patient-stats {
+  display: flex; flex-wrap: wrap; gap: 16px; margin-left: auto;
+}
+.pstat label {
+  font-size: 10px; color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: 0.5px; display: block; margin-bottom: 2px;
+}
+.pstat span { font-size: 13px; font-weight: 600; }
+.pstat span.green { color: var(--g600); }
+
+/* ── Content Grid — responsive ────────────────────── */
+.content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* desktop: side by side */
+  flex: 1;
+}
+
+/* tablet: stack vertically */
+@media (max-width: 860px) {
+  .content-grid { grid-template-columns: 1fr; }
+  .section { border-right: none; border-bottom: 1px solid var(--border); }
+}
+
+/* ── Left Panel ───────────────────────────────────── */
+.section {
+  padding: 16px 20px; border-right: 1px solid var(--border); overflow-y: auto;
+}
+.section-title {
+  font-size: 11px; font-weight: 600; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: 1px; margin-bottom: 12px;
+}
+.eq-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.eq-btn {
+  font-size: 11px; padding: 4px 10px; border-radius: 20px; cursor: pointer;
+  border: 1px solid #d5e4db; background: var(--bg-white); color: var(--text-muted);
+  font-family: inherit; transition: all 0.15s;
+}
+.eq-btn.active {
+  background: var(--g100); color: var(--g800);
+  border-color: var(--g400); font-weight: 600;
+}
+
+/* field rows */
+.field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+/* small screen: single column fields */
+@media (max-width: 480px) {
+  .field-row { grid-template-columns: 1fr; }
+}
+
+.field-group { margin-bottom: 10px; }
+.field-group label {
+  font-size: 10px; color: var(--text-muted); display: block;
+  margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.4px;
+}
+.field-group input, .field-group select {
+  width: 100%; padding: 7px 10px; border: 1px solid #d5e4db; border-radius: 7px;
+  font-size: 13px; background: var(--bg-white); color: var(--text-primary);
+  outline: none; font-family: inherit; transition: border-color 0.15s;
+}
+.field-group input:focus, .field-group select:focus { border-color: var(--g400); }
+
+/* Remove number input arrows */
+.field-group input[type="number"]::-webkit-inner-spin-button,
+.field-group input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.field-group input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+
+.calc-btn {
+  width: 100%; padding: 10px; background: var(--g600); color: #fff; border: none;
+  border-radius: 9px; font-size: 13px; font-weight: 600; cursor: pointer;
+  margin-top: 4px; font-family: inherit; transition: background 0.15s;
+}
+.calc-btn:hover { background: var(--g800); }
+
+/* Targets */
+.targets-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.target-card {
+  background: var(--g50); border: 1px solid var(--g100); border-radius: 12px;
+  padding: 12px 8px; display: flex; flex-direction: column; align-items: center;
+}
+.target-label { font-size: 11px; color: var(--text-muted); text-align: center; margin-top: 4px; }
+.lbm-info { font-size: 11px; color: var(--text-muted); margin-top: 8px; }
+.lbm-info strong { color: var(--g600); }
+
+/* ── Right Panel ──────────────────────────────────── */
+.meal-section { padding: 16px 20px; overflow-y: auto; }
+.meal-section-header {
+  display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;
+}
+.kcal-summary { font-size: 12px; }
+.kcal-eaten   { font-weight: 700; color: var(--g600); }
+.kcal-sep     { color: var(--text-muted); }
+.kcal-target  { color: var(--text-muted); }
+
+.days-row { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 12px; }
+.day-btn {
+  font-size: 11px; padding: 4px 9px; border-radius: 20px; cursor: pointer;
+  border: 1px solid #d5e4db; background: var(--bg-white); color: var(--text-muted);
+  font-family: inherit; transition: all 0.15s;
+}
+.day-btn.active { background: var(--g600); color: #fff; border-color: var(--g600); font-weight: 600; }
+
+/* Meal Block */
+.meal-block { border: 1px solid var(--border); border-radius: 11px; overflow: hidden; margin-bottom: 8px; }
+.meal-block-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 14px; cursor: pointer; background: var(--bg-white); transition: background 0.15s;
+}
+.meal-block-header:hover { background: var(--g50); }
+.meal-left { display: flex; align-items: center; }
+.meal-icon {
+  width: 28px; height: 28px; border-radius: 7px; background: var(--g100);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; margin-right: 10px; flex-shrink: 0;
+}
+.meal-name { font-size: 13px; font-weight: 600; }
+.meal-sub  { font-size: 11px; color: var(--text-muted); margin-top: 1px; }
+.meal-right { display: flex; align-items: center; gap: 8px; }
+.meal-badge { font-size: 11px; padding: 2px 8px; border-radius: 12px; background: var(--g100); color: var(--g800); font-weight: 600; }
+.chevron { font-size: 10px; color: var(--text-muted); transition: transform 0.2s; display: inline-block; }
+.chevron.open { transform: rotate(180deg); }
+.meal-body { border-top: 1px solid var(--border); padding: 10px 14px; background: var(--g50); }
+.food-item {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 5px 0; border-bottom: 1px solid var(--g100); font-size: 12px;
+}
+.food-item:last-of-type { border-bottom: none; }
+.food-name { color: var(--text-primary); }
+.food-kcal { color: var(--g600); font-weight: 600; }
+.add-food-btn {
+  display: flex; align-items: center; gap: 6px; padding: 6px 0;
+  font-size: 12px; color: var(--g600); cursor: pointer; font-weight: 500;
+  background: none; border: none; font-family: inherit;
+}
+.add-food-btn:hover { color: var(--g800); }
+
+/* Deficit Bar */
+.deficit-bar { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; margin-top: 12px; }
+
+@media (max-width: 400px) {
+  .deficit-bar { grid-template-columns: 1fr; }
+}
+
+.def-item      { border-radius: 9px; padding: 9px 11px; }
+.def-item.ok   { background: var(--g100); color: var(--g800); }
+.def-item.warn { background: #faeeda;    color: #633806;    }
+.def-item.bad  { background: #fcebeb;    color: #501313;    }
+.def-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.4px; font-weight: 600; }
+.def-val   { font-size: 15px; font-weight: 700; margin-top: 2px; }
+
+.bottom-actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.bottom-actions .btn-outline { flex: 1; min-width: 120px; }
+
+/* ── Ring ─────────────────────────────────────────── */
+.ring-wrap { position: relative; width: 70px; height: 70px; }
+.ring-wrap svg { transform: rotate(-90deg); }
+.ring-center {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%); text-align: center; line-height: 1.15;
+}
+.ring-value { font-size: 12px; font-weight: 700; color: var(--g800); }
+.ring-unit  { font-size: 9px;  color: var(--text-muted); }
+/* ===== ضيفي ده في آخر ملف: src/pages/AddPlan/styles/Addplan.css ===== */
+
+/* ── شريط السعرات (الهدف / المختار / المتبقي) ── */
+.cal-tracker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 12px 0 16px;
+}
+.cal-box {
+  background: #f8fafc;
+  border: 1px solid #e8edf2;
+  border-radius: 12px;
+  padding: 12px 14px;
+  text-align: center;
+}
+.cal-box .cal-label { font-size: 12px; color: #64748b; margin-bottom: 4px; }
+.cal-box .cal-val   { font-size: 18px; font-weight: 700; color: #0f172a; }
+.cal-box.ok   { background: #ecfdf5; border-color: #a7f3d0; }
+.cal-box.ok   .cal-val { color: #059669; }
+.cal-box.warn { background: #fffbeb; border-color: #fde68a; }
+.cal-box.warn .cal-val { color: #d97706; }
+.cal-box.bad  { background: #fef2f2; border-color: #fecaca; }
+.cal-box.bad  .cal-val { color: #dc2626; }
+
+/* ── زرار حذف صنف ── */
+.food-right  { display: inline-flex; align-items: center; gap: 8px; }
+.food-qty    { color: #94a3b8; font-weight: 400; }
+.food-remove {
+  border: none; background: #fee2e2; color: #dc2626;
+  width: 22px; height: 22px; border-radius: 6px; cursor: pointer;
+  font-size: 12px; line-height: 1;
+}
+.food-remove:hover { background: #fecaca; }
+
+/* ── قائمة اختيار الأكل (Modal) ── */
+.fp-overlay {
+  position: fixed; inset: 0; background: rgba(15, 23, 42, 0.45);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 1000; padding: 16px;
+}
+.fp-modal {
+  background: #fff; width: 100%; max-width: 520px; max-height: 80vh;
+  border-radius: 16px; display: flex; flex-direction: column;
+  overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.25); direction: ltr;
+}
+.fp-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 18px; border-bottom: 1px solid #eef2f6;
+  flex-shrink: 0;
+}
+.fp-title { font-size: 17px; font-weight: 700; color: #0f172a; text-align: left; }
+.fp-sub   { font-size: 13px; color: #64748b; text-align: left; }
+.fp-close { border: none; background: #f1f5f9; width: 30px; height: 30px;
+  border-radius: 8px; cursor: pointer; font-size: 14px; }
+
+.fp-search {
+  margin: 14px 18px 8px; padding: 11px 14px; border: 1px solid #e2e8f0;
+  border-radius: 10px; font-size: 14px; outline: none; text-align: left;
+  width: calc(100% - 36px); box-sizing: border-box; flex-shrink: 0;
+}
+.fp-search:focus { border-color: #10b981; }
+
+.fp-cats {
+  display: flex; gap: 6px; padding: 0 18px 10px; overflow-x: auto;
+  flex-wrap: wrap; justify-content: flex-start; flex-shrink: 0;
+}
+.fp-cat {
+  border: 1px solid #e2e8f0; background: #fff; color: #475569;
+  padding: 6px 12px; border-radius: 999px; font-size: 13px;
+  cursor: pointer; white-space: nowrap;
+}
+.fp-cat.active { background: #10b981; border-color: #10b981; color: #fff; }
+
+.fp-list { overflow-y: auto; padding: 4px 18px 18px; flex: 1; min-height: 0; }
+.fp-state { text-align: center; color: #64748b; padding: 24px 0; }
+.fp-state.error { color: #dc2626; }
+
+.fp-item {
+  width: 100%; display: flex; align-items: center; justify-content: space-between;
+  gap: 10px; padding: 11px 12px; margin-bottom: 6px; border: 1px solid #eef2f6;
+  border-radius: 10px; background: #fff; cursor: pointer; text-align: left;
+  box-sizing: border-box;
+}
+.fp-item:hover { background: #f0fdf4; border-color: #a7f3d0; }
+.fp-item-main { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+.fp-item-name { font-weight: 600; color: #0f172a; font-size: 14px; }
+.fp-item-qty  { font-size: 12px; color: #94a3b8; }
+.fp-item-macros { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.fp-kcal  { font-weight: 700; color: #10b981; font-size: 13px; white-space: nowrap; }
+.fp-macro { font-size: 11px; color: #64748b; background: #f1f5f9;
+  padding: 2px 6px; border-radius: 6px; white-space: nowrap; }
+
+  /* إصلاح: خلّي الصفحة تطول طبيعي والفوتر ينزل تحت بدل ما يركب على المحتوى */
+.addplan-page { min-height: auto; }
+.content-grid { flex: none; }
+.section, .meal-section { overflow-y: visible; }

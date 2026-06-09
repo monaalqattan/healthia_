@@ -1,0 +1,74 @@
+ @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/geist";
+
+
+/* 2. المتغيرات والـ Variants */
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+    --font-heading: 'Plus Jakarta Sans', sans-serif;
+    --font-sans: 'Manrope', sans-serif;
+
+    --color-primary: #016333;
+    --color-background: oklch(1 0 0);
+    --color-foreground: oklch(0.145 0 0);
+    /* ... باقي الألوان الخاصة بكِ ... */
+   
+  /* الألوان الموجودة عندك ... */
+
+  /* ← أضيفي ده هنا */
+  --g50:  #f0faf4;
+  --g100: #c6e8d5;
+  --g200: #8dd4ae;
+  --g400: #2d9e6b;
+  --g600: #1a6b48;
+  --g800: #0d3d28;
+  --border-addplan: #e4ede8;
+
+}
+
+:root {
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --primary: #016333;
+    /* باقي المتغيرات ... */
+}
+
+/* 3. الطبقات الأساسية (Base Layer) */
+@layer base {
+    html, body, #root {
+        /* إجبار الخط ليكون Sans-serif نظيف ومنع الـ Serif القديم */
+        font-family: 'Manrope', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        @apply antialiased;
+    }
+
+    body {
+        @apply bg-background text-foreground;
+    }
+
+    /* تنسيق العناوين لتطابق الـ UI العريض */
+    h1, h2, h3, h4, .text-headline {
+        font-family: 'Plus Jakarta Sans', sans-serif !important;
+        font-weight: 800 !important;
+        letter-spacing: -0.02em !important;
+    }
+
+    /* ضمان تطبيق الخط على العناصر التفاعلية */
+    button, input, select, textarea {
+        font-family: 'Manrope', sans-serif !important;
+    }
+}
+
+/* 4. كلاسات مساعدة */
+.plus-jakarta { font-family: "Plus Jakarta Sans", sans-serif !important; }
+.manrope { font-family: "Manrope", sans-serif !important; }
+
+.sidebar.active {
+   @apply scale-[1.03] bg-emerald-800 text-white shadow-md relative
+}
+.sidebar.active::after {
+   @apply ml-auto h-1.5 w-1.5 rounded-full bg-emerald-300 absolute
+}
